@@ -1,0 +1,46 @@
+.visual-stage { isolation: isolate; }
+.visual-stage .stage-background { transition: none; }
+.visual-stage .stage-content { z-index: 4; }
+.wipes, .deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wipes { z-index: 0; }
+.wipes div { position: absolute; }
+.deco { z-index: 1; container-type: size; }
+
+/* Lyrics use the whole stage; only its outer edge clips */
+.visual-stage .fx { inset: 0; overflow: visible; transition: translate 1s, scale 1s; }
+.visual-stage:not(.started) .fx { translate: 0 11%; scale: 0.7; }
+.visual-stage.started .fx { transition-delay: 3s; }
+.fx-words { box-sizing: border-box; padding: 6% 7%; }
+.fx .fx-words .fx-key { line-height: 1.45; text-align: inherit; }
+
+/* Song info and status */
+.visual-stage .stage-label, .visual-stage #songTitle, .visual-stage #songArtist { transition: opacity 0.6s, translate 0.6s; }
+.visual-stage.started .stage-label, .visual-stage.started #songTitle, .visual-stage.started #songArtist {
+  opacity: 0; translate: 0 -24px; transition: opacity 1.2s 3s, translate 1.2s 3s;
+}
+.visual-stage .stage-status { transition: opacity 0.5s, letter-spacing 0.5s; }
+.visual-stage.playing .stage-status { opacity: 0; letter-spacing: 0.8em; transition: opacity 1s 2s, letter-spacing 1s 2s; }
+
+.app-shell:fullscreen .visual-stage {
+  position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100dvh;
+  max-width: none; max-height: none; min-height: 0; margin: 0; border: 0; border-radius: 0;
+}
+
+/* Moving decorations */
+.deco i { position: absolute; aspect-ratio: 1; animation: linear infinite; }
+.deco svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.deco .rise { animation-name: rise; }
+.deco .cross { animation-name: cross; }
+.deco .diagonal { animation-name: diagonal; }
+.deco .spin { animation-name: spin; }
+.deco .twinkle { animation-name: twinkle; }
+.deco .pulse { animation-name: pulse; }
+.deco .bounce { animation-name: bounce; }
+@keyframes rise { from { rotate: -20deg; } to { translate: 0 -125cqh; rotate: 40deg; } }
+@keyframes cross { to { translate: 125cqw 0; rotate: 180deg; } }
+@keyframes diagonal { to { translate: 125cqw -100cqh; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes twinkle { 50% { opacity: 0.15; scale: 0.6; } }
+@keyframes pulse { 50% { scale: 1.5; } }
+@keyframes bounce { 50% { translate: 20px -34px; rotate: 20deg; } }
+@media (prefers-reduced-motion: reduce) { .deco i { animation: none; } }

@@ -1,0 +1,37 @@
+:root {
+  color: #14324d;
+  background: #eaf6ff;
+  --panel: #ffffff;
+  --muted: #4d6a84;
+  --border: #cfe6f7;
+  --purple: #0b7fe0;
+  --purple-light: #0b6fc4;
+}
+body, .app-shell:fullscreen { background: #eaf6ff; }
+
+/* Flat bright stage: no dark edges, no blur blob */
+.visual-stage, .visual-stage .stage-background { background: var(--stage, #1688ea) !important; }
+.visual-stage .stage-background { inset: 0; animation: none; }
+.visual-stage::before, .visual-stage::after { display: none; }
+
+.visual-stage .stage-label,
+.visual-stage .stage-status,
+.visual-stage .stage-content > h2,
+.visual-stage .stage-content > p:not(.stage-label):not(.stage-status) { color: #ffffff; }
+.visual-stage .lyric-current { text-shadow: none; }
+
+.main-layout:has(.panel-hidden) { grid-template-columns: minmax(0, 1fr); }
+.player-bar { background: #ffffff; }
+.brand-icon, .file-label, .randomize-button, .player-controls .play-button {
+  background: #0b7fe0;
+  color: #ffffff;
+  box-shadow: none;
+}
+.panel-toggle, .file-label.secondary, .auto-visual-button, .control-section select {
+  background: #e3f2fd;
+  color: #14324d;
+  border: 1px solid var(--border);
+}
+.panel-toggle:hover, .auto-visual-button:hover { background: #cfe8fb; }
+.control-section h3 { color: #0b6fc4; }
+.player-controls button, .extra-controls button { color: #14324d; }
